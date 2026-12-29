@@ -49,6 +49,19 @@ func readDisk() string {
 	return strconv.FormatUint(stat.Blocks*uint64(stat.Bsize), 10)
 }
 func currentMetrics() metrics { return metrics{CPUThreads: runtime.NumCPU(), MemoryBytes: readMemory(), DiskBytes: readDisk()} }
+func removeEnrollmentToken() {
+	const path = "/etc/zenxcloud/agent.env"
+	data, err := os.ReadFile(path)
+	if err != nil { return }
+	lines := strings.Split(string(data), "\n")
+	kept := make([]string, 0, len(lines))
+	for _, line := range lines {
+		if !strings.HasPrefix(line, "NODE_ENROLLMENT_TOKEN=") { kept = append(kept, line) }
+	}
+	tmp := path + ".tmp"
+	if err := os.WriteFile(tmp, []byte(strings.Join(kept, "\n")), 0600); err != nil { log.Printf("could not clear consumed enrollment token: %v", err); return }
+	if err := os.Rename(tmp, path); err != nil { log.Printf("could not replace agent environment file: %v", err) }
+}
 
 func postJSON(client *http.Client, url, token string, body any, out any) error {
 	raw, err := json.Marshal(body); if err != nil { return err }
@@ -82,6 +95,7 @@ func main() {
 		if err := os.MkdirAll("/etc/zenxcloud", 0700); err != nil { log.Fatal(err) }
 		if err := os.WriteFile(tokenPath, []byte(result.AgentToken+"\n"), 0600); err != nil { log.Fatal(err) }
 		agentToken = result.AgentToken
+		removeEnrollmentToken()
 		log.Println("Node enrolled successfully; one-time enrollment token consumed.")
 	}
 	if agentToken == "" { log.Fatal(errors.New("empty agent token")) }

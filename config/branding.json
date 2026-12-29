@@ -1,0 +1,17 @@
+{
+  "name": "ZenXCloud MC",
+  "tagline": "Power Beyond Hosting",
+  "communityLogo": "https://cdn.discordapp.com/icons/1547198576684306532/a_c315380fba0ecd6086d1b3f4a29871e5.gif?size=4096",
+  "theme": {
+    "mode": "dark",
+    "background": "#080b14",
+    "surface": "#111827",
+    "primary": "#8b5cf6",
+    "secondary": "#22d3ee",
+    "success": "#34d399"
+  },
+  "integrations": {
+    "cashfree": "backend-only; configure after webhook verification",
+    "crypto": "backend-only; select a provider and verify signed webhooks"
+  }
+}

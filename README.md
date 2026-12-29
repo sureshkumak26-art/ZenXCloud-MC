@@ -40,3 +40,30 @@ Never expose panel application keys, database passwords, Cashfree secrets, crypt
 - Name: **ZenXCloud MC**
 - Tagline: **Power Beyond Hosting**
 - Community mark (animated GIF): https://cdn.discordapp.com/icons/1547198576684306532/a_c315380fba0ecd6086d1b3f4a29871e5.gif?size=4096
+
+
+## Added implementation scaffold
+
+- `preview/index.html` — responsive customer dashboard visual preview (demo data only).
+- `scripts/zenxcloud-install.sh` — Ubuntu 22.04/24.04 bootstrap wrapper for the community Panel/Wings installer. It asks for explicit confirmation before running downloaded root code.
+- `scripts/preflight.sh` — basic OS, virtualization and port checks.
+- `config/branding.json` — brand configuration.
+- `docs/THEME-INTEGRATION.md` — safe theme integration guidance.
+- `.github/workflows/shellcheck.yml` — shell script CI check.
+
+### Quick start
+
+Preview the dashboard with any static web server, or open `preview/index.html` locally.
+
+On a fresh supported Ubuntu server, clone this repository and run:
+
+```bash
+git clone https://github.com/sureshkumak26-art/ZenXCloud-MC.git
+cd ZenXCloud-MC
+bash scripts/preflight.sh
+sudo bash scripts/zenxcloud-install.sh
+```
+
+The installer wrapper delegates Panel/Wings installation to the community-maintained upstream installer and prompts before executing it as root. Review the upstream source and your server backups before proceeding.
+
+**Not yet production-complete:** the preview uses demo data; no live Pterodactyl API connection, reseller entitlement backend, customer registration flow, Cashfree/crypto payment service, or fully integrated Panel theme has been deployed or tested. Those require a live Panel instance, domain, node(s), provider credentials and version-specific integration work.

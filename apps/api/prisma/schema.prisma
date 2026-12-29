@@ -13,6 +13,7 @@ model Node {
   location       String?
   publicAddress  String
   agentPort      Int        @default(8443)
+  agentTokenHash String     @unique
   status         NodeStatus @default(INSTALLING)
   memoryBytes    BigInt     @default(0)
   diskBytes      BigInt     @default(0)

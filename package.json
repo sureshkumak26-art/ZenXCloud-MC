@@ -1,0 +1,1 @@
+{"name":"zenxcloud-mc","private":true,"version":"0.1.0","workspaces":["apps/web"],"scripts":{"dev":"npm --workspace @zenxcloud/web run dev","build":"npm --workspace @zenxcloud/web run build","start":"npm --workspace @zenxcloud/web run start"}}

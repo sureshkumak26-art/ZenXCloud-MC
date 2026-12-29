@@ -1,1 +1,14 @@
-{"name":"zenxcloud-mc","private":true,"version":"0.1.0","workspaces":["apps/web"],"scripts":{"dev":"npm --workspace @zenxcloud/web run dev","build":"npm --workspace @zenxcloud/web run build","start":"npm --workspace @zenxcloud/web run start"}}
+{
+  "name":"zenxcloud-mc",
+  "private":true,
+  "version":"0.2.0",
+  "workspaces":["apps/web","apps/api"],
+  "scripts":{
+    "dev":"npm --workspace @zenxcloud/web run dev",
+    "dev:api":"npm --workspace @zenxcloud/api run dev",
+    "build":"npm --workspace @zenxcloud/web run build && npm --workspace @zenxcloud/api run build",
+    "build:api":"npm --workspace @zenxcloud/api run build",
+    "start":"npm --workspace @zenxcloud/web run start",
+    "start:api":"npm --workspace @zenxcloud/api run start"
+  }
+}

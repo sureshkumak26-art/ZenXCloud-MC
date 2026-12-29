@@ -27,6 +27,19 @@ services:
     ports:
       - "127.0.0.1:4000:4000"
     networks: [private]
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      API_INTERNAL_URL: http://api:4000
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [private]
 volumes:
   zenxcloud_pg:
 networks:

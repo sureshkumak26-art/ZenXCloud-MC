@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum NodeStatus { INSTALLING ONLINE OFFLINE MAINTENANCE }
+model Node {
+  id             String     @id @default(cuid())
+  name           String
+  fqdn           String
+  location       String?
+  publicAddress  String
+  agentPort      Int        @default(8443)
+  status         NodeStatus @default(INSTALLING)
+  memoryBytes    BigInt     @default(0)
+  diskBytes      BigInt     @default(0)
+  cpuThreads     Int        @default(1)
+  lastHeartbeat  DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  @@index([status])
+}
+model NodeEnrollmentToken {
+  id          String    @id @default(cuid())
+  tokenHash   String    @unique
+  nodeName    String
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdAt   DateTime  @default(now())
+  @@index([expiresAt])
+}
